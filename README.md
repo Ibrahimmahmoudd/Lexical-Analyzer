@@ -13,6 +13,7 @@
 | SEMICOLON | ; |
 | IF | if |
 | THEN | then |
+| ELSE | else |
 | END | end |
 | REPEAT | repeat |
 | UNTIL | until |

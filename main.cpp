@@ -2,7 +2,7 @@
 using namespace std;
 
 enum TokenType {
-    SEMICOLON,IF,THEN,END,REPEAT,UNTIL,IDENTIFIER,
+    SEMICOLON,IF,THEN,ELSE,END,REPEAT,UNTIL,IDENTIFIER,
     ASSIGN,READ,WRITE,LESSTHAN,EQUAL,PLUS,MINUS,
     MULT,DIV,OPENBRACKET,CLOSEDBRACKET,NUMBER,ENDFILE, ERROR
 };
@@ -17,6 +17,7 @@ TokenType CheckKeyword(string word){
     }
     if (lower_word == "if") return IF;
     if (lower_word == "then") return THEN;
+    if (lower_word == "else") return ELSE;
     if (lower_word == "end") return END;
     if (lower_word == "repeat") return REPEAT;
     if (lower_word == "until") return UNTIL;
@@ -134,7 +135,7 @@ TokenRecord GetToken(ifstream& file){
     return currentToken;
 }
 string tokenNames[] = { // mapping enumerable integer values to their respective token types
-    "SEMICOLON", "IF", "THEN", "END", "REPEAT", "UNTIL", "IDENTIFIER",
+    "SEMICOLON", "IF", "THEN", "ELSE", "END", "REPEAT", "UNTIL", "IDENTIFIER",
     "ASSIGN", "READ", "WRITE", "LESSTHAN", "EQUAL", "PLUS", "MINUS",
     "MULT", "DIV", "OPENBRACKET", "CLOSEDBRACKET", "NUMBER", "ENDFILE", "ERROR"
 };
